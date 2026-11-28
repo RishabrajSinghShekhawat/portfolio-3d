@@ -2,7 +2,7 @@ export const PROFILE_INFO = {
   fullName: 'Rishabraj Singh Shekhawat',
   shortName: 'Rishab Shekhawat',
   monogram: 'RS',
-  role: 'Computer Science (AI & Machine Learning)',
+  role: 'Computer Science Undergraduate • AI & Machine Learning',
   institution: 'Newton School of Technology (NST Pune)',
   year: 'First Year Undergraduate',
   highSchool: 'Prince EduHub, Sikar, Rajasthan',
@@ -18,9 +18,9 @@ export const PROFILE_INFO = {
   internshipHighlight:
     'Selected for an AI Internship opportunity through AIESEC at AAST in Cairo, Egypt (June 2027)',
   summary:
-    'First-year Computer Science student at Newton School of Technology (NST Pune), selected for an AI internship opportunity through AIESEC at AAST in Cairo, Egypt (June 2027). Passionate about Artificial Intelligence, Generative AI, Prompt Engineering, open-source engineering, and practical AI applications.',
+    'First-year Computer Science student at Newton School of Technology (NST Pune), selected for an AI internship opportunity through AIESEC at AAST in Cairo, Egypt (June 2027). Passionate about Artificial Intelligence, Machine Learning, software development, open-source Python tooling, and interactive digital experiences.',
   secondarySummary:
-    'Combines strong English communication, student governance leadership, and national-level athletic discipline with hands-on software engineering and collaborative problem-solving.',
+    'Pairs analytical problem-solving and clean engineering habits with strong English communication, institutional student governance, and national-level martial arts discipline.',
 }
 
 export const KEY_STRENGTHS = [
@@ -33,78 +33,111 @@ export const KEY_STRENGTHS = [
   'AI Interest',
 ]
 
-export interface SkillCategoryData {
-  category: string
-  accent: string
-  skills: { name: string; level: number; desc: string }[]
+export interface SkillItem {
+  name: string
+  tag: string
+  level: number
+  desc: string
+  iconKey: 'ai' | 'ml' | 'prompt' | 'python' | 'js' | 'web' | 'dsa' | 'git' | 'comms' | 'lead'
 }
 
+export interface SkillCategoryData {
+  category: string
+  subtitle: string
+  accent: string
+  skills: SkillItem[]
+}
+
+// Preserves verified skills without unrelated game/WebGL bragging or unverified claims
 export const SKILL_CATEGORIES: SkillCategoryData[] = [
   {
-    category: 'AI, Generative AI & Prompt Workflows',
-    accent: '#38bdf8',
+    category: 'Artificial Intelligence & Machine Learning',
+    subtitle: 'Conceptual modeling, LLM workflows & structured prompt systems',
+    accent: '#2dd4bf',
     skills: [
       {
-        name: 'Artificial Intelligence & Generative AI',
+        name: 'Artificial Intelligence & Machine Learning',
+        tag: 'AI / ML',
         level: 90,
-        desc: 'AI & GenAI fundamentals, LLM concepts, and practical AI applications',
+        desc: 'Foundational neural network mechanics, supervised learning concepts, and applied AI tooling.',
+        iconKey: 'ml',
       },
       {
-        name: 'Prompt Engineering & AI Tools',
+        name: 'Generative AI & Transformer Internals',
+        tag: 'LLM',
+        level: 89,
+        desc: 'Tokenization, attention mechanisms, embeddings, and practical LLM evaluation patterns.',
+        iconKey: 'ai',
+      },
+      {
+        name: 'Prompt Engineering & AI Workflows',
+        tag: 'PROMPT',
         level: 92,
-        desc: 'Structured prompting, context design, and effective utilization of AI tools',
-      },
-      {
-        name: 'ChatGPT & AI-Assisted Workflows',
-        level: 94,
-        desc: 'Rapid prototyping, research synthesis, and productivity automation',
-      },
-      {
-        name: 'Transformers & Neural Architectures',
-        level: 85,
-        desc: 'Tokenization, attention mechanics, embeddings, and evaluation pipelines',
+        desc: 'Structured reasoning chains, schema-constrained outputs, and ChatGPT-assisted research loops.',
+        iconKey: 'prompt',
       },
     ],
   },
   {
-    category: 'Programming & Computer Science',
-    accent: '#a855f7',
+    category: 'Programming, Web & Core CS',
+    subtitle: 'Verified coursework, open-source Python PRs & React engineering',
+    accent: '#94a3b8',
     skills: [
       {
         name: 'Python',
+        tag: 'LANG',
         level: 90,
-        desc: 'Foundational CS scripting, automation utilities, and AI tooling',
+        desc: 'Algorithmic scripting, OpenCV checks, pytest contracts, and S&AI open-source pull requests.',
+        iconKey: 'python',
       },
       {
-        name: 'CS & Programming Fundamentals',
-        level: 88,
-        desc: 'Problem solving, core programming logic, data structures, and algorithms',
-      },
-      {
-        name: 'TypeScript / JavaScript',
+        name: 'JavaScript, TypeScript & React',
+        tag: 'WEB',
         level: 86,
-        desc: 'Modern web applications and reliable software architecture',
+        desc: 'Modern component architecture, state management, and responsive interactive interfaces.',
+        iconKey: 'js',
+      },
+      {
+        name: 'HTML, CSS & UI Styling',
+        tag: 'UI',
+        level: 88,
+        desc: 'Semantic HTML, accessible layout hierarchy, and modern responsive Tailwind CSS systems.',
+        iconKey: 'web',
+      },
+      {
+        name: 'Data Structures & CS Fundamentals',
+        tag: 'DSA',
+        level: 87,
+        desc: 'Problem solving, algorithmic complexity, unit invariant verification, and benchmark analysis.',
+        iconKey: 'dsa',
       },
       {
         name: 'Git & GitHub',
+        tag: 'VCS',
         level: 88,
-        desc: 'Version control, open-source pull requests, and team collaboration',
+        desc: 'Branch workflows, clean commits, code review readiness, and upstream PR collaboration.',
+        iconKey: 'git',
       },
     ],
   },
   {
     category: 'Communication & Leadership',
-    accent: '#10b981',
+    subtitle: 'Academic articulation & campus governance responsibilities',
+    accent: '#fbbf24',
     skills: [
       {
         name: 'English Communication & Presentation',
+        tag: 'SPEAKING',
         level: 95,
-        desc: 'Advanced English fluency, clarity, and academic & professional presentations',
+        desc: 'Articulate technical explanations, documentation clarity, and cross-cultural collaboration.',
+        iconKey: 'comms',
       },
       {
-        name: 'Leadership & Team Coordination',
+        name: 'Team Leadership & Institutional Governance',
+        tag: 'LEAD',
         level: 93,
-        desc: 'House Captain, Senate/Hostel responsibilities, and campus team initiatives',
+        desc: 'House Captaincy, Student Senate duties, and organizing collaborative academic events.',
+        iconKey: 'lead',
       },
     ],
   },
@@ -117,8 +150,9 @@ export interface ProjectData {
   description: string
   techStack: string[]
   githubUrl: string
-  demoUrl: string
-  category: 'AI/ML' | 'WEB/3D'
+  demoUrl?: string
+  category: 'AI / ML' | 'CREATIVE WEB'
+  visualTheme: 'llm' | 'nexus' | 'sanctuary'
   featured: boolean
 }
 
@@ -126,37 +160,40 @@ export const PROJECTS_DATA: ProjectData[] = [
   {
     id: 'how-llms-work',
     title: 'How LLMs Work — Visual Masterclass',
-    tagline: 'Interactive Large Language Model Architecture & Mechanics',
+    tagline: 'Interactive Transformer Architecture & Attention Explorer',
     description:
-      'Interactive educational platform visualizing tokenization, attention mechanisms, vector embeddings, and transformer internals so students and engineers can understand foundational generative AI mechanics intuitively.',
+      'Educational engineering platform breaking down byte-pair tokenization, self-attention matrices, embedding geometry, and decoding probabilities so students can inspect LLM internals visually.',
     techStack: ['Python', 'TypeScript', 'React', 'Generative AI', 'Transformers'],
     githubUrl: 'https://github.com/RishabrajSinghShekhawat/how-llms-work',
     demoUrl: 'https://github.com/RishabrajSinghShekhawat/how-llms-work',
-    category: 'AI/ML',
+    category: 'AI / ML',
+    visualTheme: 'llm',
     featured: true,
   },
   {
     id: 'perplexity-nexus',
     title: 'Perplexity Nexus — Intelligent Knowledge Engine',
-    tagline: 'Contextual Search & Real-Time AI Synthesis',
+    tagline: 'Contextual Synthesis & Multi-Source Research Workspace',
     description:
-      'AI-powered knowledge discovery and research workspace that synthesizes multi-source information, vector embeddings, and web intelligence for low-latency analysis.',
-    techStack: ['Python', 'FastAPI', 'Vector Search', 'React', 'AI/ML'],
+      'Structured AI research engine uniting fast retrieval, contextual document synthesis, and semantic indexing for clear low-latency analytical workflows.',
+    techStack: ['Python', 'FastAPI', 'Vector Search', 'React', 'AI / ML'],
     githubUrl: 'https://github.com/RishabrajSinghShekhawat/perplexity-nexus',
     demoUrl: 'https://github.com/RishabrajSinghShekhawat/perplexity-nexus',
-    category: 'AI/ML',
+    category: 'AI / ML',
+    visualTheme: 'nexus',
     featured: true,
   },
   {
-    id: 'openworld-3d-portfolio',
-    title: 'Open-World 3D Interactive Portfolio',
-    tagline: 'Playable 3D Open-World Game Feature inside This Portfolio',
+    id: 'portfolio-3d',
+    title: 'Atmospheric Floating Sanctuary — 3D Portfolio',
+    tagline: 'Scroll-Choreographed Three.js World & Custom GLSL Shaders',
     description:
-      'A playable Three.js & Rapier physics 3D open-world experience integrated directly into this website as an optional interactive mode with custom GLSL ocean & aurora sky shaders.',
-    techStack: ['Three.js', 'React Three Fiber', 'Rapier Physics', 'TypeScript', 'Tailwind CSS'],
+      'Immersive web architecture blending procedurally sculpted floating islands, animated GLSL waterfall and twilight sky shaders, Framer Motion choreography, and accessible high-contrast typography.',
+    techStack: ['React', 'TypeScript', 'Three.js', 'GLSL Shaders', 'Framer Motion'],
     githubUrl: 'https://github.com/RishabrajSinghShekhawat/portfolio-3d',
-    demoUrl: '#',
-    category: 'WEB/3D',
+    demoUrl: 'https://rishab-portfolio-3d.vercel.app/',
+    category: 'CREATIVE WEB',
+    visualTheme: 'sanctuary',
     featured: true,
   },
 ]
@@ -275,76 +312,118 @@ export const SAI_CONTRIBUTIONS: SAIContribution[] = [
   },
 ]
 
+export interface EducationEntry {
+  period: string
+  institution: string
+  location: string
+  degree: string
+  status: string
+  details: string[]
+  accent: 'teal' | 'amber' | 'silver'
+}
+
+export const EDUCATION_TIMELINE: EducationEntry[] = [
+  {
+    period: 'Current • First Year',
+    institution: 'Newton School of Technology (NST Pune)',
+    location: 'Pune, Maharashtra, India',
+    degree: 'Undergraduate Computer Science (AI & Machine Learning Focus)',
+    status: 'IN PROGRESS',
+    details: [
+      'Building foundations in Data Structures, Algorithms, Python engineering, and modern AI workflows.',
+      'Active participant in technical initiatives, team software builds, and campus community programs.',
+    ],
+    accent: 'teal',
+  },
+  {
+    period: 'Scheduled June 2027',
+    institution: 'AIESEC Global Selection — AAST',
+    location: 'Cairo, Egypt',
+    degree: 'Artificial Intelligence Internship Opportunity',
+    status: 'SELECTED',
+    details: [
+      'Selected through AIESEC for an international Artificial Intelligence internship track at AAST in Cairo.',
+      'Prepared to contribute technical execution and collaborate inside a diverse cross-cultural research environment.',
+    ],
+    accent: 'amber',
+  },
+  {
+    period: 'Senior Secondary',
+    institution: 'Prince EduHub',
+    location: 'Sikar, Rajasthan, India',
+    degree: 'High School (Senior Secondary Education)',
+    status: 'COMPLETED',
+    details: [
+      'Served as House Captain — coordinating inter-house cohorts, teamwork, and student morale.',
+      'Entrusted with Student Senate and hostel coordination responsibilities upholding institutional discipline.',
+    ],
+    accent: 'silver',
+  },
+]
+
 export interface AchievementItem {
   title: string
   category: string
-  icon: string
   desc: string
   highlight: string
-  accent: string
   tier: string
+  accentColor: 'amber' | 'teal' | 'silver'
 }
 
 export const ACHIEVEMENTS_SUMMARY = [
-  { label: 'GLOBAL AI SELECTION', value: 'Cairo 2027', color: 'text-cyan-400' },
-  { label: 'NATIONAL KARATE', value: 'Silver + Bronze', color: 'text-amber-300' },
-  { label: 'IIT MANDI', value: 'Himshikhar 🏆', color: 'text-yellow-400' },
-  { label: 'LEADERSHIP', value: 'House Captain', color: 'text-emerald-400' },
+  { label: 'GLOBAL SELECTION', value: 'AIESEC Cairo 2027', color: 'text-teal-300' },
+  { label: 'NATIONAL KARATE', value: 'Silver & Bronze', color: 'text-amber-300' },
+  { label: 'IIT MANDI', value: 'Himshikhar 2026', color: 'text-amber-200' },
+  { label: 'GOVERNANCE', value: 'House Captain & Senate', color: 'text-slate-200' },
 ]
 
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     title: 'IIT Mandi Himshikhar 2026 — Parakram Champion',
     category: 'CAMPUS CHAMPIONSHIP • IIT MANDI',
-    icon: '🏆',
-    desc: 'Lifted championship silverware on stage during the IIT Mandi Himshikhar 2026 Certificate Distribution & Closing Ceremony, celebrating collective grit and victory at Parakram.',
-    highlight: 'Gold Showcase',
-    accent: 'from-[#facc15] to-[#f59e0b]',
-    tier: 'CHAMPIONSHIP',
+    desc: 'Lifted championship silverware on stage at the IIT Mandi Himshikhar 2026 Certificate Distribution & Closing Ceremony.',
+    highlight: 'Championship Silverware',
+    tier: 'CAMPUS HONOR',
+    accentColor: 'amber',
   },
   {
     title: 'Open National Karate Tournament — Silver & Bronze Medalist',
     category: 'NATIONAL ATHLETICS • COMBAT SPORTS',
-    icon: '🥋',
-    desc: 'Captured both Silver and Bronze medals on the national stage at the Open National Karate Tournament — forged through relentless training, precision, and composure under pressure.',
+    desc: 'Earned both Silver and Bronze medals on the national stage — reflecting consistent discipline, precision, and composure under pressure.',
     highlight: '2× National Medals',
-    accent: 'from-[#cbd5e1] to-[#d97706]',
-    tier: 'SILVER & BRONZE',
+    tier: 'NATIONAL MEDALIST',
+    accentColor: 'amber',
   },
   {
-    title: 'AIESEC Global AI Internship Selection — Cairo, Egypt',
+    title: 'AIESEC Global AI Internship Selection — AAST Cairo',
     category: 'INTERNATIONAL TECH SELECTION • JUNE 2027',
-    icon: '🌍',
-    desc: 'Selected for an international Artificial Intelligence internship through AIESEC at the Arab Academy for Science, Technology & Maritime Transport (AAST) in Cairo, scheduled for June 2027.',
-    highlight: 'AAST • Cairo 2027',
-    accent: 'from-[#38bdf8] to-[#818cf8]',
+    desc: 'Selected for an international Artificial Intelligence internship through AIESEC at the Arab Academy for Science, Technology & Maritime Transport (AAST), scheduled June 2027.',
+    highlight: 'Cairo, Egypt • 2027',
     tier: 'GLOBAL SELECTION',
+    accentColor: 'teal',
   },
   {
-    title: 'House Captain — Architect of Team Morale',
-    category: 'STUDENT LEADERSHIP • COORDINATION',
-    icon: '👑',
-    desc: 'Appointed House Captain to lead cohorts, rally teams across inter-house competitions, and translate shared goals into decisive collective momentum.',
+    title: 'House Captain — Cohort & Team Coordination',
+    category: 'STUDENT LEADERSHIP • PRINCE EDUHUB',
+    desc: 'Appointed House Captain to guide student teams, build shared momentum, and organize inter-house initiatives cleanly.',
     highlight: 'Captaincy Honor',
-    accent: 'from-[#fbbf24] to-[#ea580c]',
     tier: 'LEADERSHIP',
+    accentColor: 'amber',
   },
   {
-    title: 'Student Senate & Hostel Coordination Lead',
+    title: 'Student Senate & Hostel Responsibilities',
     category: 'INSTITUTIONAL GOVERNANCE',
-    icon: '🏛️',
-    desc: 'Entrusted with Senate and hostel governance responsibilities — bridging communication between students and leadership while upholding discipline and campus harmony.',
+    desc: 'Supported transparent student-faculty communication, hostel coordination, and constructive institutional standards.',
     highlight: 'Student Senate',
-    accent: 'from-[#34d399] to-[#059669]',
     tier: 'GOVERNANCE',
+    accentColor: 'silver',
   },
   {
-    title: 'AI Builder & Computer Science Journey — NST Pune',
-    category: 'ACADEMIC MILESTONE • CS & AI',
-    icon: '🚀',
-    desc: 'Advancing from Prince EduHub (Sikar, Rajasthan) to First-Year Computer Science at Newton School of Technology, building Generative AI projects and contributing 10 open-source Pull Requests (#81–#90) to S-AI-Projects/Amazing-Python-Scripts.',
-    highlight: 'NST Pune • 10 S&AI PRs',
-    accent: 'from-[#c084fc] to-[#ec4899]',
-    tier: 'INNOVATION',
+    title: 'Upstream Python Open-Source Contributor (10 PRs)',
+    category: 'OPEN SOURCE • S-AI-PROJECTS',
+    desc: 'Authored Pull Requests #81–#90 for S-AI-Projects/Amazing-Python-Scripts covering neural network examples, OpenCV verification, and pytest test suites.',
+    highlight: 'PRs #81–#90',
+    tier: 'ENGINEERING',
+    accentColor: 'teal',
   },
 ]

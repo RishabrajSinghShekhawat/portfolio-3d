@@ -3,20 +3,19 @@ import PortfolioNavbar from './PortfolioNavbar'
 import PortfolioHero from './PortfolioHero'
 import PortfolioSections from './PortfolioSections'
 import PortfolioShowcaseRest from './PortfolioShowcaseRest'
+import { CinematicLoader, SubtleCursorHalo } from './MotionPrimitives'
 
-interface PortfolioViewProps {
-  onLaunchGame: () => void
-}
-
-export default function PortfolioView({ onLaunchGame }: PortfolioViewProps) {
+export default function PortfolioView() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#060914] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
-        <PortfolioNavbar onLaunchGame={onLaunchGame} />
+      <div className="relative z-10 min-h-screen text-slate-100 font-sans antialiased selection:bg-teal-400/25 selection:text-white">
+        <CinematicLoader />
+        <SubtleCursorHalo />
+        <PortfolioNavbar />
         <main>
-          <PortfolioHero onLaunchGame={onLaunchGame} />
-          <PortfolioSections onLaunchGame={onLaunchGame} />
-          <PortfolioShowcaseRest onLaunchGame={onLaunchGame} />
+          <PortfolioHero />
+          <PortfolioSections />
+          <PortfolioShowcaseRest />
         </main>
       </div>
     </MotionConfig>

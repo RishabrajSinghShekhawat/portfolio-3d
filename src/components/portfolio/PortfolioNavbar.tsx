@@ -9,22 +9,18 @@ export interface NavItem {
   accent?: boolean
 }
 
-// 7 centered navigation items with S&AI intentionally placed dead-center (#4 of 7)
+// Centered 7-section layout preserving S&AI right at the visual center (#4 of 7)
 export const PORTFOLIO_NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'opensource', label: 'S&AI', icon: '🌿', accent: true },
+  { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Achievements' },
-  { id: 'neural', label: 'AI Lab' },
   { id: 'contact', label: 'Contact' },
 ]
 
-interface PortfolioNavbarProps {
-  onLaunchGame: () => void
-}
-
-export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) {
+export default function PortfolioNavbar() {
   const [activeId, setActiveId] = useState<string>('about')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -32,12 +28,12 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
-    damping: 30,
+    damping: 32,
     restDelta: 0.001,
   })
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 28)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -52,7 +48,7 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
           setActiveId(visible[0].target.id)
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] },
+      { rootMargin: '-24% 0px -56% 0px', threshold: [0.1, 0.35] },
     )
 
     PORTFOLIO_NAV_ITEMS.forEach((item) => {
@@ -75,18 +71,18 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#060914]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-          : 'bg-[#060914]/70 backdrop-blur-md border-b border-white/5'
+          ? 'bg-[#050811]/95 backdrop-blur-2xl border-b border-white/[0.1] shadow-[0_12px_36px_rgba(2,6,18,0.65)]'
+          : 'bg-[#050811]/35 backdrop-blur-sm border-b border-white/[0.04]'
       }`}
     >
-      {/* Reading Progress Indicator */}
+      {/* Top Scroll Progress Line */}
       <motion.div
-        className="h-[2px] bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 origin-left"
+        className="h-[2px] bg-gradient-to-r from-teal-300 via-slate-200 to-amber-300 origin-left"
         style={{ scaleX }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        {/* Brand Monogram & Academic Affiliation */}
+        {/* Identity Mark */}
         <a
           href="#top"
           onClick={(e) => {
@@ -95,23 +91,23 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
           }}
           className="flex items-center gap-3 shrink-0 group"
         >
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-sky-500 via-cyan-400 to-indigo-500 flex items-center justify-center font-game font-bold text-sm text-white shadow-[0_0_16px_rgba(56,189,248,0.35)] group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-xl bg-slate-900/90 border border-teal-300/35 flex items-center justify-center font-display font-bold text-sm text-teal-300 shadow-[0_0_20px_rgba(45,212,191,0.18)] group-hover:border-teal-300/70 transition-colors">
             {PROFILE_INFO.monogram}
           </div>
           <div className="hidden sm:block leading-tight">
-            <div className="font-game font-bold text-base tracking-wide text-slate-100">
+            <div className="font-display font-semibold text-[15px] tracking-tight text-slate-100">
               {PROFILE_INFO.shortName}
             </div>
-            <div className="font-mono text-[10px] text-emerald-400 tracking-wider uppercase">
+            <div className="font-mono text-[10px] text-teal-300/85 tracking-widest uppercase">
               NST Pune &bull; CS &amp; AI
             </div>
           </div>
         </a>
 
-        {/* Centered Navigation (S&AI dead-center #4 of 7) */}
+        {/* Minimalist Floating Pill Navigation */}
         <nav
           aria-label="Primary sections"
-          className="hidden lg:flex items-center gap-1 bg-slate-900/75 border border-slate-800/90 px-2 py-1.5 rounded-full"
+          className="hidden lg:flex items-center gap-0.5 bg-[#09101f]/75 backdrop-blur-md border border-white/[0.09] px-1.5 py-1 rounded-full"
         >
           {PORTFOLIO_NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id
@@ -120,10 +116,10 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative px-3.5 py-1.5 rounded-full font-game font-bold text-xs tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`relative px-3.5 py-1.5 rounded-full font-display font-semibold text-xs tracking-wide uppercase transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-emerald-400 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.45)]'
-                      : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/25 hover:text-white'
+                      ? 'bg-teal-300 text-slate-950 shadow-[0_0_18px_rgba(94,234,212,0.4)]'
+                      : 'bg-teal-400/10 text-teal-200 border border-teal-300/30 hover:bg-teal-400/20 hover:text-white'
                   }`}
                 >
                   <span>{item.icon}</span>
@@ -142,9 +138,9 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
               >
                 {isActive && (
                   <motion.span
-                    layoutId="portfolioNavActivePill"
+                    layoutId="portfolioNavPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-slate-800 border border-cyan-500/35 -z-10"
+                    className="absolute inset-0 rounded-full bg-white/[0.09] border border-white/[0.12] -z-10"
                   />
                 )}
                 {item.label}
@@ -153,68 +149,57 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
           })}
         </nav>
 
-        {/* Action Controls: Resume + Playable 3D Game Feature */}
+        {/* Right Utility: Verified Resume + Mobile Menu Trigger */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
             download="Rishab_Shekhawat_Resume.pdf"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/70 hover:border-emerald-400/60 text-xs font-medium text-slate-200 hover:text-white transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-teal-300/50 hover:bg-teal-400/10 text-xs font-medium text-slate-100 transition-all"
           >
-            <span>📄</span>
-            <span>Resume</span>
+            <span>Resume PDF</span>
+            <span className="text-teal-300">&#8599;</span>
           </a>
-
-          <motion.button
-            onClick={onLaunchGame}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white font-sans font-semibold text-xs shadow-[0_4px_18px_rgba(6,182,212,0.3)] cursor-pointer transition-all"
-            title="Launch Interactive 3D Open-World Game Feature"
-          >
-            <span>🎮</span>
-            <span>3D Game</span>
-          </motion.button>
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-200 hover:text-white cursor-pointer"
+            className="lg:hidden p-2 rounded-full border border-white/15 bg-[#09101f]/80 text-slate-200 hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 7h16M4 12h16M4 17h16" />
               )}
             </svg>
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Responsive Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="lg:hidden border-t border-slate-800 bg-[#080d1e]/95 backdrop-blur-xl overflow-hidden"
+            transition={{ duration: 0.24 }}
+            className="lg:hidden border-t border-white/[0.08] bg-[#060a16]/95 backdrop-blur-xl overflow-hidden"
           >
             <div className="px-4 py-3 grid grid-cols-2 gap-2">
               {PORTFOLIO_NAV_ITEMS.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-3 py-2.5 rounded-lg text-left text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors ${
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 cursor-pointer transition-colors ${
                     item.accent
-                      ? 'col-span-2 justify-center bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-game font-bold uppercase tracking-wider'
+                      ? 'col-span-2 justify-center bg-teal-400/15 border border-teal-300/35 text-teal-200 font-display font-bold uppercase tracking-wider'
                       : activeId === item.id
-                      ? 'bg-cyan-500/15 border border-cyan-500/35 text-cyan-200'
-                      : 'bg-slate-900/70 border border-slate-800 text-slate-300 hover:text-white'
+                      ? 'bg-white/10 border border-white/20 text-white'
+                      : 'bg-white/[0.03] border border-white/[0.07] text-slate-300 hover:text-white'
                   }`}
                 >
                   {item.icon && <span>{item.icon}</span>}
@@ -226,9 +211,9 @@ export default function PortfolioNavbar({ onLaunchGame }: PortfolioNavbarProps) 
                 target="_blank"
                 rel="noreferrer"
                 download="Rishab_Shekhawat_Resume.pdf"
-                className="col-span-2 px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-center text-xs font-medium text-emerald-300"
+                className="col-span-2 px-3 py-2.5 rounded-xl bg-teal-400/10 border border-teal-300/30 text-center text-xs font-medium text-teal-200"
               >
-                📄 Download Resume PDF
+                Download Verified Resume PDF &#8599;
               </a>
             </div>
           </motion.div>

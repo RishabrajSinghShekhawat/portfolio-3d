@@ -5,83 +5,53 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #060914;
-    color: #f8fafc;
+    background-color: #050811;
+    color: #e2e8f0;
+    overflow-x: hidden;
   }
 
-  body.game-active {
-    overflow: hidden;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050811;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(94, 234, 212, 0.22);
+    border-radius: 9999px;
+    border: 2px solid #050811;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(94, 234, 212, 0.42);
   }
 }
 
 @layer components {
-  .cyber-border {
-    border: 1px solid rgba(0, 212, 255, 0.3);
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1), inset 0 0 10px rgba(0, 212, 255, 0.05);
+  .sanctuary-card {
+    background: linear-gradient(155deg, rgba(12, 18, 34, 0.78), rgba(7, 11, 22, 0.72));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(226, 232, 240, 0.08);
+    box-shadow: 0 24px 60px rgba(2, 6, 17, 0.55);
   }
 
-  .cyber-panel {
-    background: linear-gradient(135deg, rgba(10, 10, 26, 0.96), rgba(20, 20, 50, 0.94));
-    border: 1px solid rgba(0, 212, 255, 0.25);
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), 0 0 60px rgba(0, 0, 0, 0.5);
-  }
-
-  .cyber-text {
-    color: #00d4ff;
-    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
-  }
-
-  .cyber-button {
-    @apply px-8 py-3 font-game font-bold text-lg tracking-widest uppercase;
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15));
-    border: 2px solid rgba(0, 212, 255, 0.5);
-    color: #00d4ff;
-    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-
-  .cyber-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
+  .sanctuary-divider {
+    height: 1px;
     width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .cyber-button:hover {
-    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(139, 92, 246, 0.3));
-    border-color: rgba(0, 212, 255, 0.8);
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1);
-    transform: scale(1.02);
-  }
-
-  .cyber-button:hover::before {
-    left: 100%;
-  }
-
-  .scrollbar-cyber::-webkit-scrollbar {
-    width: 6px;
-  }
-  .scrollbar-cyber::-webkit-scrollbar-track {
-    background: rgba(6, 9, 20, 0.6);
-  }
-  .scrollbar-cyber::-webkit-scrollbar-thumb {
-    background: rgba(56, 189, 248, 0.35);
-    border-radius: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(94, 234, 212, 0.25) 30%,
+      rgba(251, 191, 36, 0.2) 70%,
+      transparent 100%
+    );
   }
 }

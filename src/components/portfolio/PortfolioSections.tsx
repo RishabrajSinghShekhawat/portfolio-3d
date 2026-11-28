@@ -4,56 +4,113 @@ import {
   KEY_STRENGTHS,
   PROFILE_INFO,
   PROJECTS_DATA,
+  ProjectData,
   SAI_CONTRIBUTIONS,
   SKILL_CATEGORIES,
+  SkillItem,
 } from '../../data/portfolioData'
-
-interface PortfolioSectionsProps {
-  onLaunchGame: () => void
-}
+import { SectionHeading, TiltCard } from './MotionPrimitives'
 
 const PR_FILTERS = ['ALL', 'AI & VISION', 'TESTING & CONTRACTS', 'BENCHMARKS & CLI'] as const
-const PROJECT_FILTERS = ['ALL', 'AI/ML', 'WEB/3D'] as const
+const PROJECT_FILTERS = ['ALL', 'AI / ML', 'CREATIVE WEB'] as const
 
 const REPO_URL = 'https://github.com/S-AI-Projects/Amazing-Python-Scripts'
 const PR_AUTHOR_URL = `${REPO_URL}/pulls/RishabrajSinghShekhawat`
 const FORK_URL = 'https://github.com/RishabrajSinghShekhawat/Amazing-Python-Scripts'
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  subtitle,
-  accentClass = 'text-cyan-400',
-}: {
-  eyebrow: string
-  title: string
-  subtitle?: string
-  accentClass?: string
-}) {
+function SkillIcon({ type }: { type: SkillItem['iconKey'] }) {
+  const paths: Record<SkillItem['iconKey'], string> = {
+    ai: 'M12 2L15 8.5L22 9.5L17 14.5L18.2 21.5L12 18L5.8 21.5L7 14.5L2 9.5L9 8.5L12 2Z',
+    ml: 'M4 18V6M4 18H20M8 14L11 9L14 12L19 6',
+    prompt: 'M8 9H16M8 13H13M5 4H19C20.1 4 21 4.9 21 6V16C21 17.1 20.1 18 19 18H9L4 21V6C4 4.9 4.9 4 5 4Z',
+    python: 'M9 4H15V9H9V4ZM9 15H15V20H9V15ZM4 9H9V15H4V9ZM15 9H20V15H15V9Z',
+    js: 'M7 8L3 12L7 16M17 8L21 12L17 16M13 6L11 18',
+    web: 'M3 5H21V19H3V5ZM3 9H21M9 9V19',
+    dsa: 'M12 4V8M6 16V12H18V16M6 16A2 2 0 106 20A2 2 0 106 16ZM18 16A2 2 0 1018 20A2 2 0 1018 16ZM12 4A2 2 0 1012 8A2 2 0 1012 4Z',
+    git: 'M6 5V19M18 9V15M6 15C6 12 18 12 18 9M6 5A2 2 0 106 9A2 2 0 106 5ZM18 15A2 2 0 1018 19A2 2 0 1018 15Z',
+    comms: 'M12 3C7 3 3 6.5 3 10.8C3 13.4 4.5 15.7 6.8 17.1L5.8 21L9.8 18.8C10.5 18.9 11.2 19 12 19C17 19 21 15.5 21 11.2C21 6.5 17 3 12 3Z',
+    lead: 'M12 3L14.5 8L20 8.8L16 12.6L17 18L12 15.4L7 18L8 12.6L4 8.8L9.5 8L12 3Z',
+  }
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-10 max-w-3xl"
+    <svg
+      className="w-4 h-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <div className={`font-mono text-xs tracking-widest uppercase mb-2 ${accentClass}`}>
-        {eyebrow}
-      </div>
-      <h2 className="font-game font-bold text-3xl sm:text-4xl text-white tracking-tight">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-2.5 text-[15px] sm:text-base text-slate-300 leading-relaxed">
-          {subtitle}
-        </p>
-      )}
-    </motion.div>
+      <path d={paths[type]} />
+    </svg>
   )
 }
 
-export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsProps) {
+function ProjectThumbnail({ theme }: { theme: ProjectData['visualTheme'] }) {
+  if (theme === 'llm') {
+    return (
+      <div className="relative h-40 w-full rounded-xl overflow-hidden bg-gradient-to-br from-[#0c192b] via-[#07111e] to-[#0a1a24] border border-white/[0.07] mb-5 flex items-center justify-center">
+        <svg viewBox="0 0 320 140" className="w-full h-full opacity-90">
+          <defs>
+            <linearGradient id="llmGlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.4" />
+            </linearGradient>
+          </defs>
+          {[45, 95, 145, 195, 245, 275].map((x, idx) => (
+            <g key={x}>
+              <line x1={x} y1="30" x2={320 - x} y2="110" stroke="url(#llmGlow)" strokeWidth="1" strokeOpacity="0.45" />
+              <circle cx={x} cy="30" r="4.5" fill={idx % 2 === 0 ? '#5eead4' : '#cbd5e1'} />
+              <circle cx={x} cy="110" r="4" fill={idx % 2 === 1 ? '#fbbf24' : '#2dd4bf'} />
+            </g>
+          ))}
+          <rect x="108" y="54" width="104" height="32" rx="8" fill="#07111f" stroke="#2dd4bf" strokeOpacity="0.55" />
+          <text x="160" y="74" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontFamily="monospace">
+            ATTENTION Q·Kᵀ
+          </text>
+        </svg>
+      </div>
+    )
+  }
+
+  if (theme === 'nexus') {
+    return (
+      <div className="relative h-40 w-full rounded-xl overflow-hidden bg-gradient-to-br from-[#0e1526] via-[#080f1e] to-[#17162b] border border-white/[0.07] mb-5 flex items-center justify-center">
+        <svg viewBox="0 0 320 140" className="w-full h-full opacity-90">
+          <circle cx="160" cy="70" r="46" fill="none" stroke="#94a3b8" strokeOpacity="0.2" strokeDasharray="4 4" />
+          <circle cx="160" cy="70" r="24" fill="none" stroke="#fbbf24" strokeOpacity="0.55" />
+          {[
+            [68, 42],
+            [252, 40],
+            [74, 102],
+            [248, 104],
+          ].map(([cx, cy], idx) => (
+            <g key={idx}>
+              <line x1="160" y1="70" x2={cx} y2={cy} stroke="#5eead4" strokeOpacity="0.35" strokeWidth="1.2" />
+              <circle cx={cx} cy={cy} r="5" fill="#94a3b8" />
+            </g>
+          ))}
+          <circle cx="160" cy="70" r="9" fill="#fbbf24" fillOpacity="0.85" />
+        </svg>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative h-40 w-full rounded-xl overflow-hidden bg-gradient-to-br from-[#071522] via-[#070e1c] to-[#122436] border border-white/[0.07] mb-5 flex items-center justify-center">
+      <svg viewBox="0 0 320 140" className="w-full h-full">
+        <ellipse cx="160" cy="72" rx="86" ry="18" fill="#182b3b" stroke="#2dd4bf" strokeOpacity="0.45" />
+        <polygon points="88,76 232,76 168,124 146,120" fill="#101c2e" />
+        <rect x="190" y="72" width="18" height="58" fill="#2dd4bf" fillOpacity="0.38" />
+        <circle cx="240" cy="36" r="14" fill="#fbbf24" fillOpacity="0.22" />
+        <circle cx="132" cy="48" r="14" fill="#2dd4bf" fillOpacity="0.35" />
+      </svg>
+    </div>
+  )
+}
+
+export default function PortfolioSections() {
   const [projectFilter, setProjectFilter] = useState<(typeof PROJECT_FILTERS)[number]>('ALL')
   const [prFilter, setPrFilter] = useState<(typeof PR_FILTERS)[number]>('ALL')
 
@@ -69,65 +126,42 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
 
   return (
     <>
-      {/* ── ABOUT & ACADEMIC BACKGROUND ── */}
-      <section id="about" className="py-16 sm:py-20 border-b border-slate-800/60">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      {/* ── CHAPTER 01: ABOUT & ACADEMIC IDENTITY ── */}
+      <section id="about" className="py-20 sm:py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
           <SectionHeading
-            eyebrow="01 • Academic & Leadership Overview"
-            title="About & Educational Path"
-            subtitle="Grounded in Computer Science fundamentals, practical AI exploration, and disciplined student leadership."
-            accentClass="text-sky-400"
+            chapter="Chapter 01 — Identity"
+            title="Engineering Curiosity Guided by Discipline"
+            subtitle="First-year Computer Science student bridging core software fundamentals, Artificial Intelligence studies, open-source Python contributions, and leadership."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45 }}
-              className="rounded-2xl bg-[#0b1329]/85 border border-slate-800 p-6 sm:p-7 space-y-5"
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-7 sanctuary-card rounded-3xl p-7 sm:p-9 space-y-5"
             >
-              <div className="font-mono text-xs uppercase tracking-wider text-sky-400">
-                Education &amp; Global Selection
+              <div className="font-mono text-xs uppercase tracking-widest text-teal-300">
+                Career Objective &amp; Perspective
               </div>
+              <p className="text-base sm:text-[17px] text-slate-200 leading-relaxed">
+                {PROFILE_INFO.summary}
+              </p>
+              <p className="text-[15px] text-slate-300/90 leading-relaxed">
+                {PROFILE_INFO.secondarySummary} Whether dissecting transformer attention heads, authoring pytest contract suites for open-source Python repositories, or mentoring house cohorts, my focus remains clarity, rigor, and steady growth.
+              </p>
 
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800/80">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-game font-bold text-lg text-white">
-                      {PROFILE_INFO.institution}
-                    </h3>
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                      Current Undergraduate
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-300 mt-1">
-                    {PROFILE_INFO.year} &bull; {PROFILE_INFO.role}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800/80">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-game font-bold text-lg text-white">
-                      {PROFILE_INFO.highSchool}
-                    </h3>
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">
-                      High School
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-300 mt-1">
-                    {PROFILE_INFO.highSchoolDetail} &bull; House Captain &amp; Senate Responsibilities
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-amber-300">
-                    International AI Selection
-                  </div>
-                  <p className="text-sm text-slate-100 font-medium mt-1">
-                    {PROFILE_INFO.internshipHighlight}
-                  </p>
-                </div>
+              <div className="pt-3 flex flex-wrap gap-2">
+                {KEY_STRENGTHS.map((strength) => (
+                  <span
+                    key={strength}
+                    className="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-medium text-slate-200"
+                  >
+                    {strength}
+                  </span>
+                ))}
               </div>
             </motion.div>
 
@@ -135,51 +169,37 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="rounded-2xl bg-[#0b1329]/85 border border-slate-800 p-6 sm:p-7 flex flex-col justify-between space-y-6"
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="lg:col-span-5 sanctuary-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="font-mono text-xs uppercase tracking-wider text-emerald-400">
-                  Academic Disposition &amp; Key Strengths
+                <div className="font-mono text-xs uppercase tracking-widest text-amber-300">
+                  Core Coordinates
                 </div>
-                <p className="text-[15px] text-slate-300 leading-relaxed">
-                  Focused on bridging strong theoretical CS foundations with clean engineering habits: deterministic unit tests, reproducible benchmarks, well-structured Python tooling, and approachable AI education interfaces.
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {KEY_STRENGTHS.map((strength, idx) => (
-                    <motion.span
-                      key={strength}
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true, amount: 0.1 }}
-                      transition={{ duration: 0.25, delay: idx * 0.04 }}
-                      className="px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200"
+                <div className="space-y-3.5 text-sm">
+                  <div className="pb-3 border-b border-white/[0.07]">
+                    <div className="font-mono text-[11px] text-slate-400 uppercase">Current Study</div>
+                    <div className="text-slate-100 font-medium mt-0.5">{PROFILE_INFO.institution}</div>
+                  </div>
+                  <div className="pb-3 border-b border-white/[0.07]">
+                    <div className="font-mono text-[11px] text-slate-400 uppercase">Global Track</div>
+                    <div className="text-amber-200 font-medium mt-0.5">
+                      AIESEC AI Internship @ AAST, Cairo (June 2027)
+                    </div>
+                  </div>
+                  <div className="pb-3 border-b border-white/[0.07]">
+                    <div className="font-mono text-[11px] text-slate-400 uppercase">High School</div>
+                    <div className="text-slate-100 font-medium mt-0.5">{PROFILE_INFO.highSchool}</div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[11px] text-slate-400 uppercase">Direct Contact</div>
+                    <a
+                      href={`mailto:${PROFILE_INFO.email}`}
+                      className="text-teal-300 hover:text-teal-200 break-all font-medium"
                     >
-                      {strength}
-                    </motion.span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <div className="font-mono text-[11px] text-slate-400 uppercase">Email</div>
-                  <a
-                    href={`mailto:${PROFILE_INFO.email}`}
-                    className="text-sky-300 hover:text-sky-200 break-all text-xs sm:text-sm"
-                  >
-                    {PROFILE_INFO.email}
-                  </a>
-                </div>
-                <div>
-                  <div className="font-mono text-[11px] text-slate-400 uppercase">Phone</div>
-                  <a
-                    href={`tel:${PROFILE_INFO.phoneHref}`}
-                    className="text-emerald-300 hover:text-emerald-200 text-xs sm:text-sm"
-                  >
-                    {PROFILE_INFO.phoneDisplay}
-                  </a>
+                      {PROFILE_INFO.email}
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -187,102 +207,112 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
         </div>
       </section>
 
-      {/* ── SKILLS MATRIX (3 FOCUSED CATEGORIES ONLY) ── */}
-      <section id="skills" className="py-16 sm:py-20 border-b border-slate-800/60 bg-[#070b18]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="sanctuary-divider max-w-6xl mx-auto" />
+
+      {/* ── CHAPTER 02: SKILLS & TECHNOLOGIES ── */}
+      <section id="skills" className="py-20 sm:py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
           <SectionHeading
-            eyebrow="02 • Core Capabilities"
-            title="AI, Computer Science & Leadership Skills"
-            subtitle="Focused competencies across Generative AI workflows, foundational programming, and English communication."
-            accentClass="text-violet-400"
+            chapter="Chapter 02 — Capabilities"
+            title="Technologies &amp; Verified Skills"
+            subtitle="Interactive skill architecture grounded exclusively in verified academic study, Python open-source pull requests, and shipped web repositories."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {SKILL_CATEGORIES.map((group, catIdx) => (
+            {SKILL_CATEGORIES.map((category, catIdx) => (
               <motion.div
-                key={group.category}
+                key={category.category}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: catIdx * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="rounded-2xl bg-[#0b1329]/90 border border-slate-800 hover:border-slate-700 p-6 flex flex-col justify-between transition-colors shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: catIdx * 0.08 }}
               >
-                <div>
-                  <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-800">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: group.accent }}
-                    />
-                    <h3 className="font-game font-bold text-lg text-white leading-snug">
-                      {group.category}
-                    </h3>
-                  </div>
-
-                  <div className="space-y-5">
-                    {group.skills.map((skill, idx) => (
-                      <div key={skill.name}>
-                        <div className="flex items-baseline justify-between gap-2 mb-1">
-                          <span className="font-medium text-sm text-slate-100">{skill.name}</span>
-                          <span
-                            className="font-mono text-xs font-bold shrink-0"
-                            style={{ color: group.accent }}
-                          >
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-400 leading-relaxed mb-2">
-                          {skill.desc}
-                        </p>
-                        <div className="h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
-                          <motion.div
-                            className="h-full rounded-full"
-                            style={{ backgroundColor: group.accent }}
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true, amount: 0.1 }}
-                            transition={{
-                              duration: 0.8,
-                              delay: idx * 0.07,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                          />
-                        </div>
+                <TiltCard className="sanctuary-card rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between hover:border-teal-300/35 transition-colors">
+                  <div>
+                    <div className="pb-4 mb-5 border-b border-white/[0.08]">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: category.accent }}
+                        />
+                        <h3 className="font-display font-bold text-lg text-white leading-snug">
+                          {category.category}
+                        </h3>
                       </div>
-                    ))}
+                      <p className="text-xs text-slate-400 mt-1.5">{category.subtitle}</p>
+                    </div>
+
+                    <div className="space-y-5">
+                      {category.skills.map((skill, idx) => (
+                        <div key={skill.name} className="group">
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <div className="flex items-center gap-2 text-slate-100 font-medium text-sm">
+                              <span style={{ color: category.accent }}>
+                                <SkillIcon type={skill.iconKey} />
+                              </span>
+                              <span>{skill.name}</span>
+                            </div>
+                            <span
+                              className="font-mono text-[11px] font-semibold shrink-0"
+                              style={{ color: category.accent }}
+                            >
+                              {skill.level}%
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-400 leading-relaxed mb-2">
+                            {skill.desc}
+                          </p>
+                          <div className="h-1.5 rounded-full bg-slate-900/90 border border-white/[0.06] overflow-hidden">
+                            <motion.div
+                              className="h-full rounded-full"
+                              style={{ backgroundColor: category.accent }}
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${skill.level}%` }}
+                              viewport={{ once: true, amount: 0.1 }}
+                              transition={{
+                                duration: 0.85,
+                                delay: idx * 0.06,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </TiltCard>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FEATURED ENGINEERING PROJECTS (SEPARATE FROM S&AI) ── */}
-      <section id="projects" className="py-16 sm:py-20 border-b border-slate-800/60">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="sanctuary-divider max-w-6xl mx-auto" />
+
+      {/* ── CHAPTER 03: FEATURED ENGINEERING PROJECTS ── */}
+      <section id="projects" className="py-20 sm:py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeading
-              eyebrow="03 • Engineering Portfolio"
-              title="Featured AI & Software Projects"
-              subtitle="Personal repositories built to explain AI architectures, synthesize knowledge, and explore interactive 3D graphics."
-              accentClass="text-orange-400"
+              chapter="Chapter 03 — Selected Works"
+              title="Featured AI &amp; Software Builds"
+              subtitle="Personal repositories built to demystify transformer architectures, accelerate research synthesis, and craft interactive 3D web experiences."
             />
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 self-start md:self-auto mb-2 md:mb-10">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#09101f]/80 border border-white/[0.09] self-start md:self-auto mb-2 md:mb-10">
               {PROJECT_FILTERS.map((f) => (
                 <button
                   key={f}
                   onClick={() => setProjectFilter(f)}
-                  className={`relative px-3.5 py-1.5 rounded-lg font-mono text-xs font-semibold cursor-pointer transition-colors ${
-                    projectFilter === f ? 'text-white' : 'text-slate-400 hover:text-white'
+                  className={`relative px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold cursor-pointer transition-colors ${
+                    projectFilter === f ? 'text-slate-950' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {projectFilter === f && (
                     <motion.span
-                      layoutId="projectFilterPill"
+                      layoutId="projectTabActive"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-orange-500/20 border border-orange-500/40 -z-10"
+                      className="absolute inset-0 rounded-full bg-teal-300 -z-10"
                     />
                   )}
                   {f}
@@ -295,109 +325,103 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
             {visibleProjects.map((project, idx) => (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -5 }}
-                className="rounded-2xl bg-[#0b1329]/90 border border-slate-800 hover:border-orange-400/50 p-6 flex flex-col justify-between transition-colors shadow-[0_12px_32px_rgba(0,0,0,0.3)]"
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 uppercase">
-                      {project.category}
-                    </span>
-                    {project.featured && (
-                      <span className="font-mono text-[11px] text-amber-300">★ Featured</span>
-                    )}
-                  </div>
+                <TiltCard className="sanctuary-card rounded-3xl p-6 h-full flex flex-col justify-between hover:border-teal-300/40 transition-colors">
+                  <div>
+                    <ProjectThumbnail theme={project.visualTheme} />
 
-                  <h3 className="font-game font-bold text-xl text-white leading-snug">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-sky-300/90 mt-1 mb-3 font-medium">
-                    {project.tagline}
-                  </p>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-5">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300"
-                      >
-                        {tech}
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="font-mono text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-teal-400/10 text-teal-200 border border-teal-300/25">
+                        {project.category}
                       </span>
-                    ))}
-                  </div>
-                </div>
+                      {project.featured && (
+                        <span className="font-mono text-[10px] text-amber-300/90 uppercase tracking-wider">
+                          Featured
+                        </span>
+                      )}
+                    </div>
 
-                <div className="pt-4 border-t border-slate-800/80 flex items-center gap-3">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 text-center py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition-colors"
-                  >
-                    GitHub Code &#8599;
-                  </a>
-                  {project.demoUrl === '#' ? (
-                    <button
-                      onClick={onLaunchGame}
-                      className="flex-1 text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-white font-semibold text-xs cursor-pointer transition-all"
-                    >
-                      🎮 Launch 3D Game
-                    </button>
-                  ) : (
+                    <h3 className="font-display font-bold text-xl text-white leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs text-teal-200/85 mt-1 mb-3 font-medium">
+                      {project.tagline}
+                    </p>
+                    <p className="text-sm text-slate-300/90 leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {project.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[10px] px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/[0.08] flex items-center gap-3">
                     <a
-                      href={project.demoUrl}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex-1 text-center py-2.5 px-3 rounded-xl bg-orange-500/15 border border-orange-500/35 hover:bg-orange-500 hover:text-slate-950 text-orange-300 font-semibold text-xs transition-colors"
+                      className="flex-1 text-center py-2.5 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-white font-medium text-xs transition-colors"
                     >
-                      Repository &#8599;
+                      GitHub Repo &#8599;
                     </a>
-                  )}
-                </div>
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 text-center py-2.5 px-3 rounded-xl bg-teal-300/15 border border-teal-300/35 hover:bg-teal-300 hover:text-slate-950 text-teal-200 font-semibold text-xs transition-colors"
+                      >
+                        Live View &#8599;
+                      </a>
+                    )}
+                  </div>
+                </TiltCard>
               </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── DEDICATED CENTERPIECE SECTION: S&AI OPEN-SOURCE CONTRIBUTIONS ── */}
-      <section
-        id="opensource"
-        className="py-16 sm:py-20 border-b border-slate-800/60 bg-gradient-to-b from-[#07131c] to-[#060914]"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="sanctuary-divider max-w-6xl mx-auto" />
+
+      {/* ── CHAPTER 04 (CENTERPIECE): DEDICATED S&AI OPEN-SOURCE CONTRIBUTIONS ── */}
+      <section id="opensource" className="py-20 sm:py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
           <SectionHeading
-            eyebrow="04 • Verified GitHub Open Source"
-            title="🌿 S&AI Open-Source Contributions"
-            subtitle="Dedicated 10-Pull-Request engineering series (#81–#90) submitted to S-AI-Projects/Amazing-Python-Scripts covering neural networks, OpenCV pose verification, contract tests, and CLI benchmarks."
-            accentClass="text-emerald-400"
+            chapter="Chapter 04 — Open Source"
+            title="🌿 S&amp;AI Open-Source Contributions"
+            subtitle="Separate dedicated 10-Pull-Request series (#81–#90) submitted to S-AI-Projects/Amazing-Python-Scripts covering neural networks, OpenCV pose verification, unit contracts, and benchmarks."
           />
 
-          {/* Repository Summary & GitHub Links */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            className="rounded-2xl bg-[#071d22]/85 border border-emerald-500/30 p-6 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+            viewport={{ once: true, amount: 0.1 }}
+            className="sanctuary-card rounded-3xl p-6 sm:p-7 mb-8 border-teal-300/25 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
           >
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs px-3 py-1 rounded-full bg-teal-400/15 text-teal-200 border border-teal-300/35 font-semibold">
                   S-AI-Projects / Amazing-Python-Scripts
                 </span>
                 <span className="font-mono text-xs text-slate-300">
-                  10 Pull Requests (#81–#90) &bull; Series R29-T041 – R29-T050
+                  PRs #81–#90 &bull; Series R29-T041 – R29-T050
                 </span>
               </div>
               <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
-                Direct engineering contributions verified on GitHub with reproducible test suites, invariant contracts, OpenCV pose verification, worked Neural Network examples, and performance scaling benchmarks.
+                Verified upstream pull requests improving worked neural network examples, deterministic OpenCV coordinate validation, unit contracts, and algorithmic scaling measurement.
               </p>
             </div>
 
@@ -406,22 +430,21 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
                 href={PR_AUTHOR_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition-colors"
+                className="px-4 py-2.5 rounded-full bg-teal-300 hover:bg-teal-200 text-slate-950 font-semibold text-xs transition-colors"
               >
-                Open All PRs on GitHub &#8599;
+                Open PRs on GitHub &#8599;
               </a>
               <a
                 href={FORK_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/35 hover:border-emerald-400 text-emerald-300 font-medium text-xs transition-colors"
+                className="px-4 py-2.5 rounded-full bg-white/[0.04] border border-teal-300/30 hover:border-teal-300/60 text-teal-200 font-medium text-xs transition-colors"
               >
                 View Forked Repo &#8599;
               </a>
             </div>
           </motion.div>
 
-          {/* Animated Category Filters */}
           <div className="flex flex-wrap items-center gap-2 mb-6">
             {PR_FILTERS.map((tab) => {
               const count =
@@ -432,15 +455,17 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
                 <button
                   key={tab}
                   onClick={() => setPrFilter(tab)}
-                  className={`relative px-4 py-2 rounded-xl font-mono text-xs font-semibold cursor-pointer transition-colors ${
-                    prFilter === tab ? 'text-slate-950' : 'text-slate-300 hover:text-white bg-slate-900/70 border border-slate-800'
+                  className={`relative px-4 py-2 rounded-full font-mono text-xs font-semibold cursor-pointer transition-colors ${
+                    prFilter === tab
+                      ? 'text-slate-950'
+                      : 'text-slate-300 hover:text-white bg-white/[0.03] border border-white/[0.08]'
                   }`}
                 >
                   {prFilter === tab && (
                     <motion.span
-                      layoutId="saiFilterPill"
+                      layoutId="saiFilterActive"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-emerald-400 -z-10"
+                      className="absolute inset-0 rounded-full bg-teal-300 -z-10"
                     />
                   )}
                   {tab} ({count})
@@ -449,7 +474,6 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
             })}
           </div>
 
-          {/* 2-Column Scannable PR Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {visiblePRs.map((pr, idx) => (
               <motion.a
@@ -460,34 +484,34 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.24) }}
                 whileHover={{ y: -3 }}
-                className="group rounded-xl bg-[#0b1329]/85 border border-slate-800 hover:border-emerald-400/60 p-4 sm:p-5 flex flex-col justify-between gap-3 transition-colors"
+                className="group sanctuary-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-teal-300/45 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-400/15 text-teal-200 border border-teal-300/35">
                       PR #{pr.number}
                     </span>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-700">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/[0.05] text-slate-200 border border-white/[0.08]">
                       {pr.task}
                     </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-white/[0.03] text-slate-300">
                       {pr.area}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-emerald-400 shrink-0 font-semibold">
+                  <span className="font-mono text-[11px] text-amber-300 shrink-0 font-semibold">
                     {pr.status}
                   </span>
                 </div>
 
-                <h3 className="text-[15px] font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+                <h3 className="text-[15px] font-semibold text-slate-100 group-hover:text-teal-200 transition-colors leading-snug">
                   {pr.title}
                 </h3>
 
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/70">
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/[0.07]">
                   <span className="font-mono">{pr.date}</span>
-                  <span className="font-mono text-emerald-400 group-hover:translate-x-0.5 transition-transform">
+                  <span className="font-mono text-teal-300 group-hover:translate-x-0.5 transition-transform">
                     Inspect Pull Request &#8599;
                   </span>
                 </div>
@@ -496,6 +520,8 @@ export default function PortfolioSections({ onLaunchGame }: PortfolioSectionsPro
           </div>
         </div>
       </section>
+
+      <div className="sanctuary-divider max-w-6xl mx-auto" />
     </>
   )
 }
