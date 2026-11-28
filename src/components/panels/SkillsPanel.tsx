@@ -33,14 +33,6 @@ export default function SkillsPanel() {
         { name: 'Leadership & Team Coordination', level: 93, desc: 'House Captain, Senate/Hostel responsibilities & team initiatives' },
       ],
     },
-    {
-      category: 'FRONTEND & 3D INTERACTIVE WEB',
-      color: '#ec4899',
-      skills: [
-        { name: 'React & Tailwind CSS', level: 88, desc: 'Responsive UI interfaces, component systems & dark-mode styling' },
-        { name: 'Three.js / WebGL', level: 84, desc: 'Real-time 3D worlds, lighting, shaders & interactive cameras' },
-      ],
-    },
   ]
 
   return (

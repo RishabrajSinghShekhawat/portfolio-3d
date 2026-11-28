@@ -5,6 +5,7 @@ import { sound } from '../systems/soundSystem'
 import AboutPanel from './panels/AboutPanel'
 import SkillsPanel from './panels/SkillsPanel'
 import ProjectsPanel from './panels/ProjectsPanel'
+import OpenSourcePanel from './panels/OpenSourcePanel'
 import AchievementsPanel from './panels/AchievementsPanel'
 import ContactPanel from './panels/ContactPanel'
 import NeuralPanel from './panels/NeuralPanel'
@@ -63,6 +64,7 @@ export default function InteractionPanel() {
         {activePanel === 'about' && <AboutPanel key="about" />}
         {activePanel === 'skills' && <SkillsPanel key="skills" />}
         {activePanel === 'projects' && <ProjectsPanel key="projects" />}
+        {activePanel === 'opensource' && <OpenSourcePanel key="opensource" />}
         {activePanel === 'achievements' && <AchievementsPanel key="achievements" />}
         {activePanel === 'contact' && <ContactPanel key="contact" />}
         {activePanel === 'neural' && <NeuralPanel key="neural" />}

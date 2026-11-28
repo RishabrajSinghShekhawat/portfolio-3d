@@ -93,6 +93,20 @@ export default function GameHUD() {
           </div>
         )
       })}
+
+      {/* Dedicated S&AI Open-Source Column */}
+      <button
+        onClick={() => handleNavClick('opensource')}
+        className={`font-game font-semibold text-xs tracking-wider uppercase px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
+          activePanel === 'opensource'
+            ? 'bg-emerald-400 text-black shadow-[0_0_15px_rgba(16,185,129,0.5)]'
+            : 'text-emerald-300 hover:text-white hover:bg-emerald-500/15'
+        }`}
+        title="S&AI Open-Source Contributions (#81-#90)"
+      >
+        <span>🌿</span>
+        <span>S&amp;AI</span>
+      </button>
     </nav>
   )
 
@@ -232,6 +246,14 @@ export default function GameHUD() {
               {loc.id.toUpperCase()}
             </button>
           ))}
+          <button
+            onClick={() => handleNavClick('opensource')}
+            className={`font-game text-xs px-2.5 py-1.5 rounded-full cursor-pointer whitespace-nowrap ${
+              activePanel === 'opensource' ? 'bg-emerald-400 text-black font-bold' : 'text-emerald-300'
+            }`}
+          >
+            S&amp;AI
+          </button>
         </div>
 
         <motion.div

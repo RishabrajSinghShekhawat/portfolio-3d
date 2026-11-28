@@ -117,6 +117,12 @@ export default function WelcomeScreen() {
               </button>
             )
           })}
+          <button
+            onClick={() => handleQuickJump('opensource')}
+            className="px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/25 hover:text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-mono text-emerald-300 transition-all cursor-pointer"
+          >
+            S&amp;AI
+          </button>
           <a
             href="/resume.pdf"
             target="_blank"
