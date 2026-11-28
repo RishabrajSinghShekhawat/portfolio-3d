@@ -10,13 +10,117 @@ export interface ProjectData {
   techStack: string[]
   githubUrl: string
   demoUrl: string
-  category: string
+  category: 'AI/ML' | 'WEB/3D' | 'OPEN SOURCE' | 'SYSTEMS'
   featured: boolean
 }
 
+interface SAIContribution {
+  number: number
+  task: string
+  title: string
+  area: string
+  status: 'OPEN' | 'MERGED'
+  date: string
+  url: string
+}
+
+const SAI_CONTRIBUTIONS: SAIContribution[] = [
+  {
+    number: 90,
+    task: 'R29-T050',
+    title: 'Strengthen showCal tests',
+    area: 'Unit Testing',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/90',
+  },
+  {
+    number: 89,
+    task: 'R29-T049',
+    title: 'Measure Search File scaling',
+    area: 'Benchmarking',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/89',
+  },
+  {
+    number: 88,
+    task: 'R29-T048',
+    title: 'Cover TODO CLI empty-list behavior',
+    area: 'CLI Testing',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/88',
+  },
+  {
+    number: 87,
+    task: 'R29-T047',
+    title: 'Publish NeuralNetwork worked example',
+    area: 'AI / Neural Nets',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/87',
+  },
+  {
+    number: 86,
+    task: 'R29-T046',
+    title: 'Simplify elapsed-time calculation in Torrent to Drive Downloader',
+    area: 'Automation',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/86',
+  },
+  {
+    number: 85,
+    task: 'R29-T045',
+    title: 'Make change_wall verification repeatable',
+    area: 'Reliability',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/85',
+  },
+  {
+    number: 84,
+    task: 'R29-T044',
+    title: 'Test Rock-paper-scissors winner invariant',
+    area: 'Invariant Tests',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/84',
+  },
+  {
+    number: 83,
+    task: 'R29-T043',
+    title: 'Cross-check Pose Estimation Using OpenCV coordinates',
+    area: 'OpenCV / Vision',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/83',
+  },
+  {
+    number: 82,
+    task: 'R29-T042',
+    title: 'Define supported boundaries for Real Estate Webscrapper',
+    area: 'Web Scraping',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/82',
+  },
+  {
+    number: 81,
+    task: 'R29-T041',
+    title: 'Lock down the contract of gen (passowrd_gen.py)',
+    area: 'Contract Tests',
+    status: 'OPEN',
+    date: 'Nov 19, 2026',
+    url: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pull/81',
+  },
+]
+
 export default function ProjectsPanel() {
   const setActivePanel = useGameStore((s) => s.setActivePanel)
-  const [filter, setFilter] = useState<'ALL' | 'AI/ML' | 'WEB/3D' | 'SYSTEMS'>('ALL')
+  const [filter, setFilter] = useState<'ALL' | 'OPEN SOURCE' | 'AI/ML' | 'WEB/3D' | 'SYSTEMS'>('ALL')
+  const [showAllPRs, setShowAllPRs] = useState(false)
 
   const projects: ProjectData[] = [
     {
@@ -48,29 +152,30 @@ export default function ProjectsPanel() {
       title: 'Open-World 3D Portfolio',
       tagline: 'Cinematic Game-Inspired Developer Experience',
       description:
-        'A fully playable 3D third-person open-world web application built with Three.js, React Three Fiber, Rapier physics, and Tailwind CSS. Features procedural terrain, dynamic lighting, game HUD, minimap, and smooth mobile touch controls.',
+        'A fully playable 3D third-person open-world web application built with Three.js, React Three Fiber, Rapier physics, custom GLSL ocean/sky shaders, and procedural PBR facades.',
       techStack: ['Three.js', 'React Three Fiber', 'Rapier Physics', 'TypeScript', 'Tailwind CSS'],
-      githubUrl: 'https://github.com/RishabrajSinghShekhawat',
+      githubUrl: 'https://github.com/RishabrajSinghShekhawat/portfolio-3d',
       demoUrl: '#',
       category: 'WEB/3D',
       featured: true,
     },
     {
-      id: 'amazing-python-scripts',
-      title: 'Automation & AI Utility Scripts Suite',
-      tagline: 'Curated Python Toolkit from Basics to Advanced Systems',
+      id: 'sai-amazing-python-scripts',
+      title: 'S&AI — Amazing-Python-Scripts (10 PRs)',
+      tagline: 'Open-Source Contributions to S-AI-Projects/Amazing-Python-Scripts',
       description:
-        'Curated open-source collection of algorithmic automation tasks, machine learning scripts, data processing utilities, and developer workflow automations.',
-      techStack: ['Python', 'Automation', 'Data Structures', 'Algorithms'],
-      githubUrl: 'https://github.com/RishabrajSinghShekhawat/Amazing-Python-Scripts',
+        'Submitted 10 engineering pull requests (#81–#90) to S-AI-Projects covering Neural Network worked examples, OpenCV Pose Estimation coordinate cross-checks, scaling benchmarks, contract validation, and automated test suites.',
+      techStack: ['Python', 'OpenCV', 'Neural Networks', 'PyTest / Contracts', 'Git'],
+      githubUrl: 'https://github.com/S-AI-Projects/Amazing-Python-Scripts/pulls?q=is%3Apr+author%3ARishabrajSinghShekhawat',
       demoUrl: 'https://github.com/RishabrajSinghShekhawat/Amazing-Python-Scripts',
-      category: 'SYSTEMS',
-      featured: false,
+      category: 'OPEN SOURCE',
+      featured: true,
     },
   ]
 
   const filteredProjects =
     filter === 'ALL' ? projects : projects.filter((p) => p.category === filter)
+  const visiblePRs = showAllPRs ? SAI_CONTRIBUTIONS : SAI_CONTRIBUTIONS.slice(0, 4)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md select-none">
@@ -93,17 +198,17 @@ export default function ProjectsPanel() {
             <div className="w-3 h-3 bg-[#f97316] rounded-xs shadow-[0_0_8px_#f97316]" />
             <div>
               <h2 className="font-game font-bold text-2xl sm:text-3xl text-[#fb923c] tracking-wider">
-                EXHIBITION HALL & PROJECTS
+                EXHIBITION HALL &amp; PROJECTS
               </h2>
               <p className="font-mono text-xs text-gray-400 tracking-widest uppercase">
-                // LOCATION 03 &bull; EXHIBITION BUILDING
+                // LOCATION 03 &bull; FEATURED BUILDS &amp; S&amp;AI OPEN SOURCE
               </p>
             </div>
           </div>
 
           {/* Filter Pills */}
           <div className="flex flex-wrap gap-2">
-            {(['ALL', 'AI/ML', 'WEB/3D', 'SYSTEMS'] as const).map((cat) => (
+            {(['ALL', 'OPEN SOURCE', 'AI/ML', 'WEB/3D', 'SYSTEMS'] as const).map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
@@ -118,6 +223,83 @@ export default function ProjectsPanel() {
             ))}
           </div>
         </div>
+
+        {/* Verified S&AI Open-Source Contributions Log */}
+        {(filter === 'ALL' || filter === 'OPEN SOURCE') && (
+          <div className="mb-6 bg-gradient-to-br from-[#0b1329c0] via-[#12162e] to-[#0b1329c0] border border-[#10b98145] rounded-sm p-5 shadow-[0_0_24px_rgba(16,185,129,0.1)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-800/80">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase tracking-widest">
+                    S&amp;AI OPEN SOURCE
+                  </span>
+                  <span className="font-mono text-[10px] text-cyan-300">
+                    10 Pull Requests (#81–#90)
+                  </span>
+                </div>
+                <h3 className="font-game font-bold text-lg sm:text-xl text-white">
+                  S-AI-Projects / Amazing-Python-Scripts
+                </h3>
+                <p className="font-sans text-xs text-gray-400">
+                  Verified GitHub contributions spanning Neural Network worked examples, OpenCV Pose Estimation, scaling benchmarks, and automated test suites.
+                </p>
+              </div>
+
+              <a
+                href="https://github.com/S-AI-Projects/Amazing-Python-Scripts/pulls?q=is%3Apr+author%3ARishabrajSinghShekhawat"
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-2 rounded bg-emerald-500/15 hover:bg-emerald-500 hover:text-black border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold transition-all"
+              >
+                VIEW ALL PRs ON GITHUB ↗
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {visiblePRs.map((pr) => (
+                <a
+                  key={pr.number}
+                  href={pr.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-3 bg-[#060a17b0] hover:bg-[#0b1329] border border-gray-800 hover:border-emerald-400/60 rounded-sm transition-all flex items-start justify-between gap-2.5 group"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-1 font-mono text-[10px]">
+                      <span className="text-emerald-400 font-bold">#{pr.number}</span>
+                      <span className="text-gray-500">&bull;</span>
+                      <span className="text-cyan-300">{pr.task}</span>
+                      <span className="px-1.5 py-0.2 bg-white/5 border border-white/10 rounded text-gray-300">
+                        {pr.area}
+                      </span>
+                    </div>
+                    <div className="font-sans font-semibold text-xs sm:text-sm text-gray-100 group-hover:text-emerald-300 transition-colors leading-snug">
+                      {pr.title}
+                    </div>
+                  </div>
+                  <div className="shrink-0 flex flex-col items-end gap-1 font-mono text-[9px]">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      {pr.status}
+                    </span>
+                    <span className="text-gray-500 group-hover:text-emerald-300">PR ↗</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllPRs((v) => !v)}
+                className="font-mono text-xs px-4 py-1.5 rounded bg-[#060a17] border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15 cursor-pointer transition-colors"
+              >
+                {showAllPRs
+                  ? 'SHOW FEWER PRs ▲'
+                  : `SHOW ALL ${SAI_CONTRIBUTIONS.length} S&AI PULL REQUESTS ▼`}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -148,7 +330,6 @@ export default function ProjectsPanel() {
                   {p.description}
                 </p>
 
-                {/* Tech Badges */}
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {p.techStack.map((t, idx) => (
                     <span
@@ -161,7 +342,6 @@ export default function ProjectsPanel() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex items-center gap-3 pt-3 border-t border-gray-800/80">
                 <a
                   href={p.githubUrl}
@@ -185,7 +365,7 @@ export default function ProjectsPanel() {
                     rel="noreferrer"
                     className="flex-1 text-center font-game font-bold text-xs py-2 px-3 bg-[#f9731620] hover:bg-[#f97316] hover:text-black text-[#fb923c] rounded border border-[#f9731660] transition-colors"
                   >
-                    VIEW REPOSITORY ↗
+                    VIEW REPO / FORK ↗
                   </a>
                 )}
               </div>
