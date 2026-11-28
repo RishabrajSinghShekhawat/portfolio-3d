@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { PROFILE_INFO } from '../../data/portfolioData'
 import { MagneticButton } from './MotionPrimitives'
 
-export default function PortfolioHero() {
+export default function PortfolioHero({ onLaunchGame }: { onLaunchGame: () => void }) {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -64,6 +64,14 @@ export default function PortfolioHero() {
             >
               <span>Explore My Work</span>
               <span>&darr;</span>
+            </MagneticButton>
+
+            <MagneticButton
+              onClick={onLaunchGame}
+              className="px-5 py-3.5 rounded-full bg-gradient-to-r from-teal-300/20 to-amber-300/20 hover:from-teal-300/30 hover:to-amber-300/30 border border-teal-300/45 text-teal-100 font-display font-semibold text-sm tracking-wide backdrop-blur-md transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>🎮</span>
+              <span>Play 3D World Game</span>
             </MagneticButton>
 
             <MagneticButton

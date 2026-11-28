@@ -110,7 +110,7 @@ function ProjectThumbnail({ theme }: { theme: ProjectData['visualTheme'] }) {
   )
 }
 
-export default function PortfolioSections() {
+export default function PortfolioSections({ onLaunchGame }: { onLaunchGame: () => void }) {
   const [projectFilter, setProjectFilter] = useState<(typeof PROJECT_FILTERS)[number]>('ALL')
   const [prFilter, setPrFilter] = useState<(typeof PR_FILTERS)[number]>('ALL')
 
@@ -376,15 +376,25 @@ export default function PortfolioSections() {
                     >
                       GitHub Repo &#8599;
                     </a>
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex-1 text-center py-2.5 px-3 rounded-xl bg-teal-300/15 border border-teal-300/35 hover:bg-teal-300 hover:text-slate-950 text-teal-200 font-semibold text-xs transition-colors"
+                    {project.id === 'portfolio-3d' ? (
+                      <button
+                        type="button"
+                        onClick={onLaunchGame}
+                        className="flex-1 text-center py-2.5 px-3 rounded-xl bg-teal-300/15 border border-teal-300/35 hover:bg-teal-300 hover:text-slate-950 text-teal-200 font-semibold text-xs cursor-pointer transition-colors"
                       >
-                        Live View &#8599;
-                      </a>
+                        🎮 Play 3D Game
+                      </button>
+                    ) : (
+                      project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-1 text-center py-2.5 px-3 rounded-xl bg-teal-300/15 border border-teal-300/35 hover:bg-teal-300 hover:text-slate-950 text-teal-200 font-semibold text-xs transition-colors"
+                        >
+                          Live View &#8599;
+                        </a>
+                      )
                     )}
                   </div>
                 </TiltCard>

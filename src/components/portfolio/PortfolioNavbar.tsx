@@ -20,7 +20,7 @@ export const PORTFOLIO_NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export default function PortfolioNavbar() {
+export default function PortfolioNavbar({ onLaunchGame }: { onLaunchGame: () => void }) {
   const [activeId, setActiveId] = useState<string>('about')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -149,7 +149,7 @@ export default function PortfolioNavbar() {
           })}
         </nav>
 
-        {/* Right Utility: Verified Resume + Mobile Menu Trigger */}
+        {/* Right Utility: Verified Resume + Playable 3D Game Feature + Mobile Menu Trigger */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="/resume.pdf"
@@ -161,6 +161,18 @@ export default function PortfolioNavbar() {
             <span>Resume PDF</span>
             <span className="text-teal-300">&#8599;</span>
           </a>
+
+          <motion.button
+            type="button"
+            onClick={onLaunchGame}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-teal-300 to-sky-400 hover:brightness-110 text-slate-950 font-display font-bold text-xs shadow-[0_6px_22px_rgba(45,212,191,0.28)] cursor-pointer transition-all"
+            title="Launch Interactive 3D Open-World Portfolio Game"
+          >
+            <span>🎮</span>
+            <span>3D Game</span>
+          </motion.button>
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -211,10 +223,20 @@ export default function PortfolioNavbar() {
                 target="_blank"
                 rel="noreferrer"
                 download="Rishab_Shekhawat_Resume.pdf"
-                className="col-span-2 px-3 py-2.5 rounded-xl bg-teal-400/10 border border-teal-300/30 text-center text-xs font-medium text-teal-200"
+                className="px-3 py-2.5 rounded-xl bg-teal-400/10 border border-teal-300/30 text-center text-xs font-medium text-teal-200"
               >
-                Download Verified Resume PDF &#8599;
+                Resume PDF &#8599;
               </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false)
+                  onLaunchGame()
+                }}
+                className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-teal-300 to-sky-400 text-slate-950 text-center text-xs font-display font-bold cursor-pointer"
+              >
+                🎮 Play 3D Game
+              </button>
             </div>
           </motion.div>
         )}

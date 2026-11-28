@@ -17,6 +17,13 @@
     overflow-x: hidden;
   }
 
+  body.game-active {
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
   /* Refined scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
@@ -53,5 +60,45 @@
       rgba(251, 191, 36, 0.2) 70%,
       transparent 100%
     );
+  }
+
+  /* 3D Open-World Game HUD styles */
+  .cyber-border {
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1), inset 0 0 10px rgba(0, 212, 255, 0.05);
+  }
+
+  .cyber-panel {
+    background: linear-gradient(135deg, rgba(10, 10, 26, 0.96), rgba(20, 20, 50, 0.94));
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), 0 0 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .cyber-text {
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+
+  .cyber-button {
+    @apply px-8 py-3 font-game font-bold text-lg tracking-widest uppercase;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15));
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .scrollbar-cyber::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-cyber::-webkit-scrollbar-track {
+    background: rgba(6, 9, 20, 0.6);
+  }
+  .scrollbar-cyber::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.35);
+    border-radius: 3px;
   }
 }
