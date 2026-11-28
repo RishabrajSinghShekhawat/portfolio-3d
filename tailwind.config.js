@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        game: ['Rajdhani', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        game: ['Rajdhani', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
@@ -19,9 +20,9 @@ export default {
       },
       animation: {
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'scan': 'scan 2s linear infinite',
-        'glitch': 'glitch 0.3s ease-in-out',
+        float: 'float 3s ease-in-out infinite',
+        scan: 'scan 2s linear infinite',
+        glitch: 'glitch 0.3s ease-in-out',
       },
       keyframes: {
         pulseGlow: {

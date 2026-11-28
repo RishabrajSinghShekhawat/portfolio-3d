@@ -25,6 +25,16 @@ export default function GameHUD() {
   const setTimeOfDay = useGameStore((s) => s.setTimeOfDay)
   const isHoverboardActive = useGameStore((s) => s.isHoverboardActive)
   const toggleHoverboard = useGameStore((s) => s.toggleHoverboard)
+  const setViewMode = useGameStore((s) => s.setViewMode)
+
+  const handleExitToPortfolio = () => {
+    sound.playInteract()
+    if (document.pointerLockElement) {
+      document.exitPointerLock()
+    }
+    setActivePanel(null)
+    setViewMode('portfolio')
+  }
 
   const handleToggleSound = () => {
     const isMuted = sound.toggleMute()
@@ -119,33 +129,46 @@ export default function GameHUD() {
       {/* ── TOP HEADER & SECTION NAVIGATION ── */}
       <div className="flex flex-col gap-2.5 w-full">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-4">
-          {/* Top Left: Developer Profile Badge */}
-          <motion.div
-            className="pointer-events-auto flex items-center gap-3.5 bg-[#0a0f24eb] border border-white/15 px-4 py-2.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#06b6d4] to-[#8b5cf6] flex items-center justify-center font-game font-bold text-sm text-white shadow-[0_0_12px_rgba(0,212,255,0.4)]">
-              RS
-            </div>
+          {/* Top Left: Back to Portfolio + Developer Profile Badge */}
+          <div className="pointer-events-auto flex flex-wrap items-center gap-2.5">
+            <motion.button
+              onClick={handleExitToPortfolio}
+              className="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#0ea5e9] to-[#6366f1] hover:brightness-110 text-white font-sans font-semibold text-xs tracking-wide flex items-center gap-1.5 shadow-[0_4px_18px_rgba(14,165,233,0.35)] cursor-pointer transition-all"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              title="Return to Readable Academic Portfolio"
+            >
+              <span>&larr;</span>
+              <span>Readable Portfolio</span>
+            </motion.button>
 
-            <div>
-              <div className="font-game font-bold text-base tracking-wide text-white flex items-center gap-2">
-                Rishab Shekhawat
-                <span className="font-mono text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-500/20">
-                  AI / ML
-                </span>
+            <motion.div
+              className="flex items-center gap-3.5 bg-[#0a0f24eb] border border-white/15 px-4 py-2 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#06b6d4] to-[#8b5cf6] flex items-center justify-center font-game font-bold text-xs text-white shadow-[0_0_12px_rgba(0,212,255,0.4)]">
+                RS
               </div>
-              <div className="font-sans text-xs text-gray-400 flex items-center gap-2">
-                <span>Interactive 3D Portfolio</span>
-                <span>&bull;</span>
-                <span className="text-emerald-400 text-[10px] flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  NST PUNE
-                </span>
+
+              <div>
+                <div className="font-game font-bold text-sm sm:text-base tracking-wide text-white flex items-center gap-2">
+                  Rishab Shekhawat
+                  <span className="font-mono text-[10px] bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-500/20">
+                    3D FEATURE
+                  </span>
+                </div>
+                <div className="font-sans text-[11px] text-gray-400 hidden sm:flex items-center gap-2">
+                  <span>Open-World Explorer</span>
+                  <span>&bull;</span>
+                  <span className="text-emerald-400 text-[10px] flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    NST PUNE
+                  </span>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
           {/* Inline Nav on Ultra-Wide Screens */}
           {renderNavBar('hidden 2xl:flex')}

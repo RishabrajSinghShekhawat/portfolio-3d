@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 
+export type ViewMode = 'portfolio' | 'game'
 export type GamePhase = 'loading' | 'welcome' | 'playing'
 export type QualitySetting = 'low' | 'medium' | 'high'
 export type TimeOfDay = 'sunset' | 'night' | 'day'
@@ -35,6 +36,10 @@ export const livePlayerState = {
 }
 
 interface GameState {
+  // Top-level experience mode
+  viewMode: ViewMode
+  setViewMode: (viewMode: ViewMode) => void
+
   // Game phase
   phase: GamePhase
   setPhase: (phase: GamePhase) => void
@@ -105,6 +110,9 @@ interface GameState {
 }
 
 export const useGameStore = create<GameState>((set) => ({
+  viewMode: 'portfolio',
+  setViewMode: (viewMode) => set({ viewMode }),
+
   phase: 'loading',
   setPhase: (phase) => set({ phase }),
 
