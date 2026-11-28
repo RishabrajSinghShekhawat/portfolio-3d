@@ -55,58 +55,62 @@ export default function GameHUD() {
     }
   }
 
+  const renderNavButton = (loc: (typeof locations)[number]) => {
+    const isActive = activePanel === loc.id
+    const label = loc.name
+      .replace('HEADQUARTERS', 'ABOUT')
+      .replace('TECH LABORATORY', 'SKILLS')
+      .replace('EXHIBITION HALL', 'PROJECTS')
+      .replace('TROPHY GALLERY', 'ACHIEVEMENTS')
+      .replace('COMM TOWER', 'CONTACT')
+      .replace('AI NEURAL DOME', 'AI LAB')
+
+    return (
+      <div key={loc.id} className="relative group flex items-center">
+        <button
+          onClick={() => handleNavClick(loc.id)}
+          className={`font-game font-semibold text-[11px] xl:text-xs tracking-wider uppercase px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
+            isActive
+              ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,212,255,0.4)]'
+              : 'text-gray-300 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <span>{loc.icon}</span>
+          <span>{label}</span>
+        </button>
+
+        <button
+          onClick={(e) => handleFastTravel(e, loc.id)}
+          className="opacity-0 group-hover:opacity-100 transition-opacity ml-[-6px] mr-1 w-5 h-5 rounded-full bg-white/10 hover:bg-cyan-500 hover:text-black text-cyan-400 flex items-center justify-center text-[9px] cursor-pointer"
+          title={`Warp character directly to ${label}`}
+        >
+          ⚡
+        </button>
+      </div>
+    )
+  }
+
   const renderNavBar = (extraClass: string) => (
     <nav
-      className={`pointer-events-auto items-center gap-1 bg-[#0a0f24eb] border border-white/15 p-1.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.5)] ${extraClass}`}
+      className={`pointer-events-auto items-center gap-0.5 xl:gap-1 bg-[#0a0f24eb] border border-white/15 p-1.5 rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.5)] ${extraClass}`}
     >
-      {locations.map((loc) => {
-        const isActive = activePanel === loc.id
-        const label = loc.name
-          .replace('HEADQUARTERS', 'ABOUT')
-          .replace('TECH LABORATORY', 'SKILLS')
-          .replace('EXHIBITION HALL', 'PROJECTS')
-          .replace('TROPHY GALLERY', 'ACHIEVEMENTS')
-          .replace('COMM TOWER', 'CONTACT')
-          .replace('AI NEURAL DOME', 'AI LAB')
+      {locations.slice(0, 3).map(renderNavButton)}
 
-        return (
-          <div key={loc.id} className="relative group flex items-center">
-            <button
-              onClick={() => handleNavClick(loc.id)}
-              className={`font-game font-semibold text-xs tracking-wider uppercase px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
-                isActive
-                  ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,212,255,0.4)]'
-                  : 'text-gray-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <span>{loc.icon}</span>
-              <span>{label}</span>
-            </button>
-
-            <button
-              onClick={(e) => handleFastTravel(e, loc.id)}
-              className="opacity-0 group-hover:opacity-100 transition-opacity ml-[-6px] mr-1 w-5 h-5 rounded-full bg-white/10 hover:bg-cyan-500 hover:text-black text-cyan-400 flex items-center justify-center text-[9px] cursor-pointer"
-              title={`Warp character directly to ${label}`}
-            >
-              ⚡
-            </button>
-          </div>
-        )
-      })}
-
-      {/* Dedicated S&AI Open-Source Column */}
+      {/* Centered S&AI Open-Source Column */}
       <button
         onClick={() => handleNavClick('opensource')}
-        className={`font-game font-semibold text-xs tracking-wider uppercase px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
+        className={`font-game font-semibold text-[11px] xl:text-xs tracking-wider uppercase px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
           activePanel === 'opensource'
             ? 'bg-emerald-400 text-black shadow-[0_0_15px_rgba(16,185,129,0.5)]'
-            : 'text-emerald-300 hover:text-white hover:bg-emerald-500/15'
+            : 'text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 hover:text-white hover:bg-emerald-500/20'
         }`}
         title="S&AI Open-Source Contributions (#81-#90)"
       >
         <span>🌿</span>
         <span>S&amp;AI</span>
       </button>
+
+      {locations.slice(3).map(renderNavButton)}
     </nav>
   )
 
@@ -227,7 +231,7 @@ export default function GameHUD() {
         </div>
 
         {/* Centered Section Nav Dock on Standard Laptop / Desktop Viewports (768px - 1535px) */}
-        <div className="hidden md:flex 2xl:hidden justify-center w-full pr-36 xl:pr-0">
+        <div className="hidden md:flex 2xl:hidden justify-center w-full md:pr-28 lg:pr-0">
           {renderNavBar('flex flex-wrap justify-center')}
         </div>
       </div>
@@ -235,7 +239,7 @@ export default function GameHUD() {
       {/* ── BOTTOM BAR ── */}
       <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-3">
         <div className="flex md:hidden pointer-events-auto items-center gap-1 bg-[#0a0f24eb] border border-white/15 p-1.5 rounded-full overflow-x-auto max-w-full">
-          {locations.map((loc) => (
+          {locations.slice(0, 3).map((loc) => (
             <button
               key={loc.id}
               onClick={() => handleNavClick(loc.id)}
@@ -254,6 +258,17 @@ export default function GameHUD() {
           >
             S&amp;AI
           </button>
+          {locations.slice(3).map((loc) => (
+            <button
+              key={loc.id}
+              onClick={() => handleNavClick(loc.id)}
+              className={`font-game text-xs px-2.5 py-1.5 rounded-full cursor-pointer whitespace-nowrap ${
+                activePanel === loc.id ? 'bg-cyan-500 text-black font-bold' : 'text-gray-300'
+              }`}
+            >
+              {loc.id.toUpperCase()}
+            </button>
+          ))}
         </div>
 
         <motion.div

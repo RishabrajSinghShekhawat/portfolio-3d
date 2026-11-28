@@ -99,13 +99,10 @@ export default function WelcomeScreen() {
           transition={{ delay: 0.9, duration: 0.6 }}
         >
           <span className="text-[11px] font-mono text-gray-400 mr-1">QUICK NAV:</span>
-          {locations.map((loc) => {
+          {locations.slice(0, 3).map((loc) => {
             const label = loc.name
               .replace('TECH LABORATORY', 'SKILLS')
               .replace('EXHIBITION HALL', 'PROJECTS')
-              .replace('TROPHY GALLERY', 'ACHIEVEMENTS')
-              .replace('COMM TOWER', 'CONTACT')
-              .replace('AI NEURAL DOME', 'AI LAB')
 
             return (
               <button
@@ -123,6 +120,22 @@ export default function WelcomeScreen() {
           >
             S&amp;AI
           </button>
+          {locations.slice(3).map((loc) => {
+            const label = loc.name
+              .replace('TROPHY GALLERY', 'ACHIEVEMENTS')
+              .replace('COMM TOWER', 'CONTACT')
+              .replace('AI NEURAL DOME', 'AI LAB')
+
+            return (
+              <button
+                key={loc.id}
+                onClick={() => handleQuickJump(loc.id)}
+                className="px-3 py-1 bg-white/5 hover:bg-cyan-500/20 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/40 rounded-full text-xs font-mono text-gray-300 transition-all cursor-pointer"
+              >
+                {label}
+              </button>
+            )
+          })}
           <a
             href="/resume.pdf"
             target="_blank"
