@@ -227,8 +227,8 @@ export default function GameHUD() {
         </div>
 
         {/* Centered Section Nav Dock on Standard Laptop / Desktop Viewports (768px - 1535px) */}
-        <div className="hidden md:flex 2xl:hidden justify-center w-full">
-          {renderNavBar('flex')}
+        <div className="hidden md:flex 2xl:hidden justify-center w-full pr-36 xl:pr-0">
+          {renderNavBar('flex flex-wrap justify-center')}
         </div>
       </div>
 

@@ -145,7 +145,7 @@ export default function OpenSourcePanel() {
         </button>
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 mb-6 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-800 mb-6 gap-4 pr-8">
           <div className="flex items-center gap-3">
             <div className="w-3.5 h-3.5 bg-[#10b981] rounded-xs shadow-[0_0_10px_#10b981]" />
             <div>
